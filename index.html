@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korzenna | Kawiarnia & Bistro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4ed;color:#263b2d;font-family:Arial,sans-serif}
+header{background:#263b2d;color:white;text-align:center;padding:25px}
+header h1{font-family:Georgia;font-size:38px;margin:5px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;padding:17px;background:#e8dfce}
+nav a{color:#263b2d;text-decoration:none;font-weight:bold}
+.hero{text-align:center;color:white;padding:100px 20px;background:linear-gradient(#0007,#0007),url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1500') center/cover}
+.hero h2{font:42px Georgia}
+section{padding:35px 7%;max-width:1200px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 15px #0001}
+button{border:0;border-radius:7px;background:#354e3b;color:white;padding:11px 16px;cursor:pointer;margin:4px}
+button:hover{background:#607c62}
+.danger{background:#a83232}
+.gold{background:#96723a}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ccc;border-radius:7px;font:inherit}
+label{font-weight:bold}
+.price{font-size:21px;color:#98713a;font-weight:bold}
+footer{background:#263b2d;color:white;text-align:center;padding:35px}
+#admin{display:none;min-height:100vh;background:#f1f1ed}
+.sidebar{background:#263b2d;color:white;padding:20px;width:240px;min-height:100vh;flex-shrink:0}
+.sidebar h2{font-family:Georgia}
+.sidebar button{width:100%;text-align:left;background:transparent;padding:13px;margin:3px 0}
+.sidebar button:hover,.sidebar button.active{background:#526c55}
+.admin-layout{display:flex}
+.main{flex:1;padding:25px;min-width:0}
+.admin-header{background:white;padding:20px;border-radius:12px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.stat{background:white;padding:20px;border-radius:12px}
+.stat strong{font-size:30px;display:block;margin-top:8px}
+.panel{background:white;padding:22px;border-radius:12px;margin-top:18px}
+.hidden{display:none!important}
+.entry{border-bottom:1px solid #ddd;padding:13px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.small{color:#777;font-size:13px}
+#login{max-width:400px;margin:100px auto;background:white;padding:30px;border-radius:15px}
+@media(max-width:750px){
+.admin-layout{display:block}
+.sidebar{width:100%;min-height:0}
+.sidebar button{width:auto;display:inline-block}
+.main{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<div id="website">
+<header>
+<h1>Korzenna</h1>
+<p>KAWIARNIA & BISTRO</p>
+</header>
+<nav>
+<a href="#home">Strona główna</a>
+<a href="#menu">Menu</a>
+<a href="#work">Praca</a>
+<a href="#birthdays">Urodziny</a>
+<a href="#promotions">Promocje</a>
+<a href="#news">Aktualności</a>
+<a href="#contact">Kontakt</a>
+<a href="#" onclick="showAdmin()">Admin</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>Smak, który zostaje na dłużej</h2>
+<p>Zapraszamy do Korzennej Kawiarni & Bistro</p>
+<button onclick="document.getElementById('menu').scrollIntoView()">Zobacz menu</button>
+</div>
+
+<section id="news">
+<h2>📢 Aktualności</h2>
+<div class="grid" id="publicNews"></div>
+</section>
+
+<section id="menu">
+<h2>🍽 Nasze menu</h2>
+<div class="grid" id="publicMenu"></div>
+</section>
+
+<section id="work">
+<h2>💼 Dołącz do naszego zespołu!</h2>
+<p>Szukasz pracy w przyjaznym miejscu? Sprawdź aktualne oferty.</p>
+<div class="grid" id="publicJobs"></div>
+</section>
+
+<section id="birthdays">
+<h2>🎂 Urodziny i imprezy w Korzennej</h2>
+<p>Świętuj ważne chwile w wyjątkowym miejscu!</p>
+<div class="grid" id="publicBirthdays"></div>
+<div class="panel">
+<h3>Zapytaj o organizację imprezy</h3>
+<form onsubmit="sendRequest(event,'urodziny')">
+<input name="name" required placeholder="Imię i nazwisko">
+<input name="phone" required placeholder="Telefon">
+<input name="date" type="date" required>
+<input name="guests" type="number" min="1" placeholder="Liczba gości" required>
+<textarea name="message" placeholder="Dodatkowe informacje"></textarea>
+<button>Wyślij zapytanie</button>
+</form>
+</div>
+</section>
+
+<section id="promotions">
+<h2>🎁 Aktualne promocje</h2>
+<div class="grid" id="publicPromos"></div>
+</section>
+
+<section id="contact">
+<h2>📍 Kontakt</h2>
+<div class="card">
+<h3 id="siteName">Korzenna Kawiarnia & Bistro</h3>
+<p>Pcim 1493, 32-432 Pcim</p>
+<p>Telefon: <span id="sitePhone">792 500 338</span></p>
+<p id="siteHours">Poniedziałek – piątek: 10:00–20:00</p>
+</div>
+</section>
+<footer>Korzenna Kawiarnia & Bistro<br>Zapraszamy ponownie!</footer>
+</div>
+
+<div id="admin">
+<div id="login">
+<h2>🔐 Panel administracyjny</h2>
+<p>Zaloguj się, aby zarządzać stroną.</p>
+<input id="password" type="password" placeholder="Hasło administratora">
+<button onclick="login()" style="width:100%">Zaloguj się</button>
+<button onclick="closeAdmin()">Powrót do strony</button>
+<p id="error" style="color:red"></p>
+</div>
+
+<div class="admin-layout hidden" id="dashboard">
+<aside class="sidebar">
+<h2>🌿 KORZENNA</h2>
+<p>Panel administracyjny</p>
+<hr>
+<button onclick="tab('homeAdmin')">📊 Pulpit główny</button>
+<button onclick="tab('products')">🍽 Menu i ceny</button>
+<button onclick="tab('newsAdmin')">📢 Ogłoszenia</button>
+<button onclick="tab('jobsAdmin')">💼 Oferty pracy</button>
+<button onclick="tab('birthAdmin')">🎂 Urodziny i imprezy</button>
+<button onclick="tab('promosAdmin')">🎁 Promocje</button>
+<button onclick="tab('reservationsAdmin')">📅 Rezerwacje</button>
+<button onclick="tab('galleryAdmin')">📸 Galeria</button>
+<button onclick="tab('reviewsAdmin')">⭐ Opinie</button>
+<button onclick="tab('settingsAdmin')">⚙ Ustawienia</button>
+<hr>
+<button onclick="logout()">🚪 Wyloguj</button>
+</aside>
+
+<main class="main">
+<div class="admin-header">
+<h2>Panel administracyjny</h2>
+<p>Witaj! Zarządzaj Korzenną z jednego miejsca.</p>
+</div>
+
+<div id="homeAdmin">
+<h2>📊 Statystyki</h2>
+<div class="stats">
+<div class="stat">Produkty<strong id="countProducts">0</strong></div>
+<div class="stat">Ogłoszenia<strong id="countNews">0</strong></div>
+<div class="stat">Oferty pracy<strong id="countJobs">0</strong></div>
+<div class="stat">Pakiety imprez<strong id="countBirth">0</strong></div>
+<div class="stat">Promocje<strong id="countPromos">0</strong></div>
+<div class="stat">Rezerwacje<strong id="countReservations">0</strong></div>
+</div>
+<div class="panel">
+<h3>Witamy w panelu!</h3>
+<p>Wybierz moduł z menu po lewej stronie, aby zarządzać witryną.</p>
+</div>
+</div>
+
+<div id="products" class="hidden">
+<div class="panel">
+<h2>🍽 Zarządzanie menu</h2>
+<input id="pName" placeholder="Nazwa produktu">
+<input id="pDesc" placeholder="Opis">
+<input id="pPrice" type="number" min="0" step=".01" placeholder="Cena zł">
+<button onclick="add('products','pName','pDesc','pPrice')">Dodaj produkt</button>
+<h3>Lista produktów</h3><div id="productList"></div>
+</div>
+</div>
+
+<div id="newsAdmin" class="hidden">
+<div class="panel">
+<h2>📢 Ogłoszenia</h2>
+<input id="nName" placeholder="Tytuł ogłoszenia">
+<textarea id="nDesc" placeholder="Treść ogłoszenia"></textarea>
+<button onclick="add('news','nName','nDesc')">Opublikuj ogłoszenie</button>
+<div id="newsList"></div>
+</div>
+</div>
+
+<div id="jobsAdmin" class="hidden">
+<div class="panel">
+<h2>💼 Oferty pracy</h2>
+<input id="jName" placeholder="Stanowisko, np. Barista">
+<textarea id="jDesc" placeholder="Opis stanowiska i wymagania"></textarea>
+<input id="jPrice" placeholder="Wynagrodzenie (opcjonalnie)">
+<button onclick="add('jobs','jName','jDesc','jPrice')">Dodaj ofertę pracy</button>
+<div id="jobsList"></div>
+</div>
+<div class="panel">
+<h3>📩 Zgłoszenia kandydatów</h3>
+<div id="applicationsList"></div>
+</div>
+</div>
+
+<div id="birthAdmin" class="hidden">
+<div class="panel">
+<h2>🎂 Pakiety urodzinowe i imprezy</h2>
+<input id="bName" placeholder="Nazwa pakietu">
+<textarea id="bDesc" placeholder="Opis pakietu, np. tort, dekoracje, menu"></textarea>
+<input id="bPrice" type="number" min="0" step=".01" placeholder="Cena od (zł)">
+<button onclick="add('birthdays','bName','bDesc','bPrice')">Dodaj pakiet</button>
+<div id="birthdaysList"></div>
+</div>
+</div>
+
+<div id="promosAdmin" class="hidden">
+<div class="panel">
+<h2>🎁 Promocje</h2>
+<input id="prName" placeholder="Nazwa promocji">
+<textarea id="prDesc" placeholder="Opis promocji"></textarea>
+<input id="prPrice" placeholder="Cena lub rabat">
+<button onclick="add('promos','prName','prDesc','prPrice')">Dodaj promocję</button>
+<div id="promosList"></div>
+</div>
+</div>
+
+<div id="reservationsAdmin" class="hidden">
+<div class="panel">
+<h2>📅 Rezerwacje i zapytania</h2>
+<div id="reservationsList"></div>
+</div>
+</div>
+
+<div id="galleryAdmin" class="hidden">
+<div class="panel">
+<h2>📸 Galeria zdjęć</h2>
+<input id="gName" placeholder="Opis zdjęcia">
+<input id="gDesc" placeholder="Adres zdjęcia URL (https://...)">
+<button onclick="add('gallery','gName','gDesc')">Dodaj zdjęcie</button>
+<div id="galleryList"></div>
+</div>
+</div>
+
+<div id="reviewsAdmin" class="hidden">
+<div class="panel">
+<h2>⭐ Opinie klientów</h2>
+<div id="reviewsList"></div>
+</div>
+</div>
+
+<div id="settingsAdmin" class="hidden">
+<div class="panel">
+<h2>⚙ Ustawienia strony</h2>
+<label>Nazwa lokalu</label>
+<input id="sName">
+<label>Telefon</label>
+<input id="sPhone">
+<label>Godziny otwarcia</label>
+<textarea id="sHours"></textarea>
+<button onclick="saveSettings()">Zapisz ustawienia</button>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+<script>
+const PASS="korzenna2222";
+const defaults={
+products:[
+{name:"Kawa latte",desc:"Aromatyczna kawa z mlekiem",price:"15"},
+{name:"Szarlotka domowa",desc:"Domowe ciasto",price:"16"},
+{name:"Burger",desc:"Soczysty burger",price:"32"}
+],
+news:[],jobs:[],birthdays:[],promos:[],gallery:[],
+reservations:[],applications:[],reviews:[],
+settings:{name:"Korzenna Kawiarnia & Bistro",phone:"792 500 338",hours:"Poniedziałek – piątek: 10:00–20:00"}
+};
+function read(k){
+try{
+let v=localStorage.getItem("korzenna_"+k);
+return v===null?structuredClone(defaults[k]):JSON.parse(v);
+}catch(e){return structuredClone(defaults[k])}
+}
+let data={};
+Object.keys(defaults).forEach(k=>data[k]=read(k));
+function save(k){localStorage.setItem("korzenna_"+k,JSON.stringify(data[k]));render();}
+
+function safe(s){
+return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showAdmin(){
+document.getElementById("website").style.display="none";
+document.getElementById("admin").style.display="block";
+}
+function closeAdmin(){
+document.getElementById("admin").style.display="none";
+document.getElementById("website").style.display="block";
+}
+function login(){
+if(document.getElementById("password").value===PASS){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+renderAdmin();
+}else document.getElementById("error").textContent="Nieprawidłowe hasło!";
+}
+function logout(){
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+document.getElementById("password").value="";
+closeAdmin();
+}
+function tab(id){
+document.querySelectorAll(".main>div").forEach(x=>x.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+renderAdmin();
+}
+function add(type,nameId,descId,priceId){
+let name=document.getElementById(nameId).value.trim();
+let desc=document.getElementById(descId).value.trim();
+let price=priceId?document.getElementById(priceId).value:"";
+if(!name||!desc)return alert("Uzupełnij nazwę i opis.");
+if(priceId&&price!==""&&(!Number.isFinite(Number(price))||Number(price)<0))return alert("Nieprawidłowa cena.");
+data[type].push({name,desc,price});
+save(type);renderAdmin();
+[nameId,descId,priceId].filter(Boolean).forEach(id=>document.getElementById(id).value="");
+}
+function del(type,i){
+if(confirm("Czy na pewno usunąć?")){
+data[type].splice(i,1);save(type);renderAdmin();
+}
+}
+function edit(type,i){
+let x=data[type][i];
+let name=prompt("Zmień nazwę:",x.name);
+if(name===null)return;
+let desc=prompt("Zmień opis:",x.desc);
+if(desc===null)return;
+let price=x.price;
+if(price!==undefined){
+price=prompt("Zmień cenę lub wartość:",price);
+if(price===null)return;
+}
+data[type][i]={...x,name,desc,price};
+save(type);renderAdmin();
+}
+function list(type,id){
+document.getElementById(id).innerHTML=data[type].map((x,i)=>`
+<div class="entry"><div><b>${safe(x.name)}</b><br>${safe(x.desc)}<br>
+<span class="small">${x.price!==undefined?safe(x.price):""}</span></div>
+<div><button class="gold" onclick="edit('${type}',${i})">Edytuj</button>
+<button class="danger" onclick="del('${type}',${i})">Usuń</button></div></div>
+`).join("")||"<p>Brak wpisów.</p>";
+}
+function saveSettings(){
+data.settings={
+name:document.getElementById("sName").value,
+phone:document.getElementById("sPhone").value,
+hours:document.getElementById("sHours").value
+};
+save("settings");alert("Zapisano ustawienia.");
+}
+function sendRequest(e,type){
+e.preventDefault();
+let f=Object.fromEntries(new FormData(e.target).entries());
+f.type=type;f.dateCreated=new Date().toLocaleString("pl-PL");
+data.reservations.push(f);save("reservations");
+alert("Zapytanie zapisane. Skontaktujemy się z Tobą!");
+e.target.reset();
+}
+function renderAdmin(){
+["products","news","jobs","birthdays","promos","reservations"].forEach(k=>{
+let el=document.getElementById("count"+({products:"Products",news:"News",jobs:"Jobs",birthdays:"Birth",promos:"Promos",reservations:"Reservations"}[k]));
+if(el)el.textContent=data[k].length;
+});
+list("products","productList");
+list("news","newsList");
+list("jobs","jobsList");
+list("birthdays","birthdaysList");
+list("promos","promosList");
+list("gallery","galleryList");
+list("reservations","reservationsList");
+list("applications","applicationsList");
+list("reviews","reviewsList");
+["sName","sPhone","sHours"].forEach((id,i)=>{
+document.getElementById(id).value=[data.settings.name,data.settings.phone,data.settings.hours][i];
+});
+}
+function render(){
+document.getElementById("publicMenu").innerHTML=data.products.map(x=>`
+<div class="card"><h3>${safe(x.name)}</h3><p>${safe(x.desc)}</p>
+<p class="price">${safe(x.price)} zł</p></div>`).join("");
+document.getElementById("publicNews").innerHTML=data.news.map(x=>`
+<div class="card"><h3>${safe(x.name)}</h3><p>${safe(x.desc)}</p></div>`).join("")||"<p>Wkrótce nowe informacje!</p>";
+document.getElementById("publicJobs").innerHTML=data.jobs.map(x=>`
+<div class="card"><h3>${safe(x.name)}</h3><p>${safe(x.desc)}</p>
+<p>${safe(x.price||"Wynagrodzenie do ustalenia")}</p>
+<button onclick="applyJob('${safe(x.name)}')">Aplikuj</button></div>`).join("")||"<p>Obecnie nie prowadzimy rekrutacji.</p>";
+document.getElementById("publicBirthdays").innerHTML=data.birthdays.map(x=>`
+<div class="card"><h3>${safe(x.name)}</h3><p>${safe(x.desc)}</p>
+<p class="price">${safe(x.price)} zł</p></div>`).join("")||"<p>Zapytaj nas o organizację urodzin!</p>";
+document.getElementById("publicPromos").innerHTML=data.promos.map(x=>`
+<div class="card"><h3>${safe(x.name)}</h3><p>${safe(x.desc)}</p><b>${safe(x.price)}</b></div>`).join("")||"<p>Wkrótce nowe promocje!</p>";
+document.getElementById("siteName").textContent=data.settings.name;
+document.getElementById("sitePhone").textContent=data.settings.phone;
+document.getElementById("siteHours").textContent=data.settings.hours;
+}
+function applyJob(job){
+let name=prompt("Podaj imię i nazwisko:");
+if(!name)return;
+let phone=prompt("Podaj numer telefonu:");
+if(!phone)return;
+data.applications.push({name,desc:"Oferta: "+job,price:phone});
+save("applications");
+alert("Zgłoszenie zapisane. Dziękujemy!");
+}
+render();
+</script>
+</body>
+  </html>
+
